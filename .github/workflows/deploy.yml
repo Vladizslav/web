@@ -1,4 +1,4 @@
-﻿name: Deploy website to Sprintbox
+name: Deploy website to Sprintbox
 
 on:
   push:
@@ -27,8 +27,7 @@ jobs:
           username: ${{ secrets.SPRINTBOX_USERNAME }}
           key: ${{ secrets.SPRINTBOX_SSH_KEY }}
           port: 22
-          source: "index.html,styles.css,lab-style.css,lab1,lab2,lab3,lab4,lab5,lab6,lab7,lab8"
+          source: "index.html,lab-style.css,lab1,lab2,lab3,lab4,lab5,lab6,lab7,lab8"
           target: "/opt/web"
           rm: false
           strip_components: 0
-
