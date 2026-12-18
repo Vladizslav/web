@@ -1,0 +1,33 @@
+﻿name: Deploy website to Sprintbox
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-sprintbox
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Upload website via SSH
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Upload website to Sprintbox
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SPRINTBOX_HOST }}
+          username: ${{ secrets.SPRINTBOX_USERNAME }}
+          key: ${{ secrets.SPRINTBOX_SSH_KEY }}
+          port: 22
+          source: "."
+          target: "/opt/web"
+          rm: false
+          strip_components: 0
