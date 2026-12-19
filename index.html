@@ -27,7 +27,7 @@
 
         <section class="hero" id="about">
             <div class="hero-copy">
-                <p class="eyebrow">WEB-ПРОГРАММИРОВАНИЕ · 2024—2025</p>
+                <p class="eyebrow">WEB-ПРОГРАММИРОВАНИЕ</p>
                 <p class="hero-text">Практические эксперименты с PHP, ООП, базами данных и MVC — в одном аккуратном пространстве.</p>
                 <a class="primary-link" href="#labs">Смотреть работы <span>↓</span></a>
             </div>
@@ -43,7 +43,6 @@
 
         <section class="section-heading" id="labs">
             <div><p class="eyebrow">КОЛЛЕКЦИЯ</p><h2>Лабораторные работы</h2></div>
-            <label class="search-box"><span>⌕</span><input id="lab-search" type="search" placeholder="Найти работу..." aria-label="Поиск лабораторной работы"></label>
         </section>
 
         <section class="lab-list" aria-label="Список лабораторных работ">
@@ -72,8 +71,6 @@
                 <span class="lab-number">08</span><div class="lab-info"><h3>MVC-фреймворк</h3><p>Финальная работа с маршрутизацией и представлениями</p></div><span class="lab-tech">MVC · PHP</span><div class="row-links"><a href="lab8/index.php">Открыть</a></div>
             </article>
         </section>
-        <p id="empty-state" class="empty-state" hidden>Ничего не найдено. Попробуйте другой запрос.</p>
-
         <footer class="footer"><span>© Vladizslav</span><span class="footer-dot">·</span><span>Сделано для учебного проекта</span></footer>
     </main>
     <script>
@@ -87,16 +84,6 @@
             themeToggle.textContent = body.classList.contains('dark-theme') ? '☾' : '☼';
         });
         themeToggle.textContent = body.classList.contains('dark-theme') ? '☾' : '☼';
-        document.getElementById('lab-search').addEventListener('input', (event) => {
-            const query = event.target.value.toLowerCase().trim();
-            let visible = 0;
-            document.querySelectorAll('.lab-row').forEach((row) => {
-                const match = row.dataset.search.includes(query);
-                row.hidden = !match;
-                if (match) visible += 1;
-            });
-            document.getElementById('empty-state').hidden = visible !== 0;
-        });
     </script>
 </body>
 </html>
