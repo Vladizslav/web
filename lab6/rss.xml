@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Последние новости</title>
+    <link>http://191.44.49.54/lab6/news.php</link>
+    <description>Новостная лента лабораторной работы №6</description>
+  </channel>
+</rss>
