@@ -1,7 +1,6 @@
 <?php
 	namespace Core;
 
-	require_once __DIR__ . '/../project/config/SECRETS.php';
 
 	class Model
 	{
