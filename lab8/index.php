@@ -6,15 +6,6 @@
 
 	define('BASE_PATH', '/web/lab8');
 
-	// The original coursework expects a local, private SECRETS.php file for
-	// MySQL credentials. It is intentionally not committed or deployed. Keep
-	// the public demo page usable instead of exposing a PHP warning/fatal error.
-	if (!is_file(__DIR__ . '/project/config/SECRETS.php')) {
-		header('Content-Type: text/html; charset=UTF-8');
-		echo '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Лабораторная №8</title><link rel="stylesheet" href="project/webroot/css/styles.css"></head><body><main class="container"><h1>MVC-фреймворк</h1><p>Демонстрация временно недоступна: локальный файл конфигурации базы данных <code>SECRETS.php</code> не был опубликован вместе с сайтом.</p><p>Код лабораторной и маршрутизация сохранены; для запуска подключите собственный файл конфигурации на сервере.</p><p><a href="../index.html">Вернуться на главную</a></p></main></body></html>';
-		exit;
-	}
-
 	require_once __DIR__ . '/project/config/connection.php';
 	
 	spl_autoload_register(function($class) {

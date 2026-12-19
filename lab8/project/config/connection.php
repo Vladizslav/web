@@ -7,18 +7,6 @@
  * и возвращает объект $pdo для использования в моделях
  */
 
-require_once("SECRETS.php");
-
-$host = BD_HOST;                
-$dbname = BD_NAME;         
-$user = BD_USER;                
-$pass = BD_PASS;              
-$charset = 'utf8mb4';                   // Кодировка (utf8mb4 для поддержки emoji)
-
-
-// DSN (Data Source Name) для PDO
-$dsn = "mysql:host=$host;dbname=$dbname;charset=$charset";
-
 $options = [
     // Режим обработки ошибок: выбрасывать исключения
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
@@ -31,27 +19,41 @@ $options = [
 ];
 
 
-// Попытка подключения к БД
 try {
-    $pdo = new PDO($dsn, $user, $pass, $options);
-
-    // echo "Подключение к БД успешно!<br>";
-    
+    $secrets = __DIR__ . '/SECRETS.php';
+    if (is_file($secrets)) {
+        require_once $secrets;
+        $dsn = "mysql:host=" . BD_HOST . ";dbname=" . BD_NAME . ";charset=utf8mb4";
+        $pdo = new PDO($dsn, BD_USER, BD_PASS, $options);
+    } else {
+        // Public fallback: keep the coursework runnable without publishing credentials.
+        $dataDir = dirname(__DIR__, 2) . '/data';
+        if (!is_dir($dataDir)) {
+            mkdir($dataDir, 0775, true);
+        }
+        $pdo = new PDO('sqlite:' . $dataDir . '/lab8.sqlite', null, null, $options);
+        $pdo->exec('CREATE TABLE IF NOT EXISTS pages (id INTEGER PRIMARY KEY, title TEXT NOT NULL, text TEXT NOT NULL)');
+        $pdo->exec('CREATE TABLE IF NOT EXISTS products (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price REAL NOT NULL, quantity INTEGER NOT NULL, description TEXT NOT NULL)');
+        if ((int)$pdo->query('SELECT COUNT(*) FROM pages')->fetchColumn() === 0) {
+            $pages = $pdo->prepare('INSERT INTO pages (id, title, text) VALUES (?, ?, ?)');
+            foreach ([
+                [1, 'Главная страница', 'Демонстрационная страница лабораторной №8.'],
+                [2, 'О фреймворке', 'Маршрутизация, контроллеры, модели и представления.'],
+                [3, 'Контакты', 'Учебный пример работы с MVC.'],
+            ] as $page) { $pages->execute($page); }
+        }
+        if ((int)$pdo->query('SELECT COUNT(*) FROM products')->fetchColumn() === 0) {
+            $products = $pdo->prepare('INSERT INTO products (id, name, price, quantity, description) VALUES (?, ?, ?, ?, ?)');
+            foreach ([
+                [1, 'product1', 100, 5, 'Демонстрационный продукт 1'],
+                [2, 'product2', 200, 6, 'Демонстрационный продукт 2'],
+                [3, 'product3', 300, 7, 'Демонстрационный продукт 3'],
+            ] as $product) { $products->execute($product); }
+        }
+    }
 } catch (PDOException $e) {
-    // Ошибка подключения
-    die('
-        <h1>Ошибка подключения к базе данных</h1>
-        <p><strong>Сообщение:</strong> ' . htmlspecialchars($e->getMessage()) . '</p>
-        <p><strong>Проверьте:</strong></p>
-        <ul>
-            <li>Правильно ли указаны параметры в /project/config/connection.php?</li>
-            <li>Создана ли база данных в PhpMyAdmin?</li>
-            <li>Существует ли пользователь с указанным логином и паролем?</li>
-            <li>Имеет ли пользователь права доступа к БД?</li>
-        </ul>
-        <hr>
-        <p><small>Файл: ' . __FILE__ . '</small></p>
-    ');
+    http_response_code(503);
+    die('<h1>База лаборатории временно недоступна</h1><p>Не удалось открыть локальное хранилище данных.</p>');
 }
 
 return $pdo;

@@ -40,7 +40,7 @@ jobs:
           key: ${{ secrets.SPRINTBOX_SSH_KEY }}
           port: 22
           script: |
-            chown -R root:www-data /opt/web/lab3 /opt/web/lab4 /opt/web/lab5 /opt/web/lab6
-            find /opt/web/lab3 /opt/web/lab4 /opt/web/lab5 /opt/web/lab6 -type d -exec chmod 775 {} +
-            find /opt/web/lab3 /opt/web/lab4 /opt/web/lab5 /opt/web/lab6 -type f -name '*.db' -exec chmod 664 {} +
+            chown -R root:www-data /opt/web/lab3 /opt/web/lab4 /opt/web/lab5 /opt/web/lab6 /opt/web/lab8
+            find /opt/web/lab3 /opt/web/lab4 /opt/web/lab5 /opt/web/lab6 /opt/web/lab8 -type d -exec chmod 775 {} +
+            find /opt/web/lab3 /opt/web/lab4 /opt/web/lab5 /opt/web/lab6 /opt/web/lab8 -type f -name '*.db' -exec chmod 664 {} +
             find /opt/web/lab5 /opt/web/lab6 -maxdepth 1 -type f -name 'rss.xml' -exec chmod 664 {} +
